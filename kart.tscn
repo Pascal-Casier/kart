@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c4jgxdwkq005"]
+
+[ext_resource type="Script" uid="uid://dh1hrm2756egh" path="res://kart.gd" id="1_5y1ng"]
+
+[node name="kart" type="VehicleBody3D" unique_id=498651157]
+script = ExtResource("1_5y1ng")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=655977049]
+unique_name_in_owner = true
+transform = Transform3D(-1, 1.3826617e-08, -8.632246e-08, 0, 0.9874138, 0.15815806, 8.742278e-08, 0.15815806, -0.9874138, 0, 1.0358915, 0.4627509)
+collision_mask = 0
+spring_length = 5.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1003948240]

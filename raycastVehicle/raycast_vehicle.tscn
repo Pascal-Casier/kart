@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://cglpasfn2co35"]
+
+[ext_resource type="Script" uid="uid://c8nxmhvd875bl" path="res://raycastVehicle/raycast_vehicle.gd" id="1_lr21g"]
+[ext_resource type="Script" uid="uid://dhi5d8vpkbq4b" path="res://raycastVehicle/raycast_wheel.gd" id="2_ecthn"]
+
+[sub_resource type="Curve" id="Curve_ecthn"]
+_data = [Vector2(0, 0.3), 0.0, 0.0, 0, 0, Vector2(0.3, 0.90000004), 0.0, 0.0, 0, 0, Vector2(0.6, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 4
+metadata/_snap_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vt88s"]
+albedo_color = Color(0.005203247, 0.44401044, 0.16632776, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lr21g"]
+material = SubResource("StandardMaterial3D_vt88s")
+size = Vector3(2, 0.5, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ecthn"]
+material = SubResource("StandardMaterial3D_vt88s")
+size = Vector3(0.65, 0.4, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t8wfw"]
+size = Vector3(2, 0.5, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lr21g"]
+albedo_color = Color(0.08463544, 0.08121917, 0.08121917, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ecthn"]
+material = SubResource("StandardMaterial3D_lr21g")
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.15
+radial_segments = 16
+
+[node name="raycastVehicle" type="RigidBody3D" unique_id=370530666 node_paths=PackedStringArray("wheels")]
+mass = 50.0
+script = ExtResource("1_lr21g")
+wheels = [NodePath("WheelFL"), NodePath("WheelFR"), NodePath("WheelRL"), NodePath("WheelRR")]
+max_speed = 60.0
+accel_curve = SubResource("Curve_ecthn")
+
+[node name="CarMesh" type="MeshInstance3D" parent="." unique_id=22879869]
+mesh = SubResource("BoxMesh_lr21g")
+
+[node name="topMesh" type="MeshInstance3D" parent="." unique_id=1083604827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37766683, 1.0500195)
+mesh = SubResource("BoxMesh_ecthn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=69353733]
+shape = SubResource("BoxShape3D_t8wfw")
+
+[node name="WheelFL" type="RayCast3D" parent="." unique_id=1070504274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, -1.3)
+enabled = false
+script = ExtResource("2_ecthn")
+spring_strength = 5000.0
+spring_damping = 120.0
+
+[node name="Wheel" type="MeshInstance3D" parent="WheelFL" unique_id=2042091408]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("CylinderMesh_ecthn")
+
+[node name="WheelFR" type="RayCast3D" parent="." unique_id=174367104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -1.3)
+enabled = false
+script = ExtResource("2_ecthn")
+spring_strength = 5000.0
+spring_damping = 120.0
+
+[node name="Wheel" type="MeshInstance3D" parent="WheelFR" unique_id=2131262953]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("CylinderMesh_ecthn")
+
+[node name="WheelRL" type="RayCast3D" parent="." unique_id=551518268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, 1.3)
+enabled = false
+script = ExtResource("2_ecthn")
+spring_strength = 5000.0
+spring_damping = 120.0
+wheel_radius = 0.54
+is_motor = true
+
+[node name="Wheel" type="MeshInstance3D" parent="WheelRL" unique_id=371620453]
+transform = Transform3D(-5.9010375e-08, -1.35, 0, 1.35, -5.9010375e-08, 0, 0, 0, 1.35, 0, -0.5, 0)
+mesh = SubResource("CylinderMesh_ecthn")
+
+[node name="WheelRR" type="RayCast3D" parent="." unique_id=1675908326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, 1.3)
+enabled = false
+script = ExtResource("2_ecthn")
+spring_strength = 5000.0
+spring_damping = 120.0
+wheel_radius = 0.54
+is_motor = true
+
+[node name="Wheel" type="MeshInstance3D" parent="WheelRR" unique_id=1708769586]
+transform = Transform3D(-5.9010375e-08, -1.35, 0, 1.35, -5.9010375e-08, 0, 0, 0, 1.35, 0, -0.5, 0)
+mesh = SubResource("CylinderMesh_ecthn")
