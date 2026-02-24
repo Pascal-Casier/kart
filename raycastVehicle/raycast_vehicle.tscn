@@ -22,6 +22,12 @@ size = Vector3(0.65, 0.4, 1.8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_t8wfw"]
 size = Vector3(2, 0.5, 4)
 
+[sub_resource type="Curve" id="Curve_t8wfw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.3, 0.4), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 3
+metadata/_snap_enabled = true
+metadata/_snap_count = 20
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lr21g"]
 albedo_color = Color(0.08463544, 0.08121917, 0.08121917, 1)
 
@@ -32,12 +38,33 @@ bottom_radius = 0.4
 height = 0.15
 radial_segments = 16
 
-[node name="raycastVehicle" type="RigidBody3D" unique_id=370530666 node_paths=PackedStringArray("wheels")]
+[sub_resource type="Gradient" id="Gradient_ecthn"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0.36800003)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_t8wfw"]
+gradient = SubResource("Gradient_ecthn")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ovgqf"]
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_t8wfw")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ns4p"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_vroy1"]
+material = SubResource("StandardMaterial3D_4ns4p")
+size = Vector2(0.6, 1)
+orientation = 1
+
+[node name="raycastVehicle" type="RigidBody3D" unique_id=370530666 node_paths=PackedStringArray("wheels", "skid_marks")]
 mass = 50.0
 script = ExtResource("1_lr21g")
 wheels = [NodePath("WheelFL"), NodePath("WheelFR"), NodePath("WheelRL"), NodePath("WheelRR")]
+acceleration = 800.0
 max_speed = 60.0
 accel_curve = SubResource("Curve_ecthn")
+skid_marks = [NodePath("SkidMarks/GPUParticles3D"), NodePath("SkidMarks/GPUParticles3D2"), NodePath("SkidMarks/GPUParticles3D3"), NodePath("SkidMarks/GPUParticles3D4")]
 
 [node name="CarMesh" type="MeshInstance3D" parent="." unique_id=22879869]
 mesh = SubResource("BoxMesh_lr21g")
@@ -55,6 +82,8 @@ enabled = false
 script = ExtResource("2_ecthn")
 spring_strength = 5000.0
 spring_damping = 120.0
+over_extend = 0.2
+grip_curve = SubResource("Curve_t8wfw")
 
 [node name="Wheel" type="MeshInstance3D" parent="WheelFL" unique_id=2042091408]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.5, 0)
@@ -66,6 +95,8 @@ enabled = false
 script = ExtResource("2_ecthn")
 spring_strength = 5000.0
 spring_damping = 120.0
+over_extend = 0.2
+grip_curve = SubResource("Curve_t8wfw")
 
 [node name="Wheel" type="MeshInstance3D" parent="WheelFR" unique_id=2131262953]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.5, 0)
@@ -77,8 +108,10 @@ enabled = false
 script = ExtResource("2_ecthn")
 spring_strength = 5000.0
 spring_damping = 120.0
+over_extend = 0.2
 wheel_radius = 0.54
 is_motor = true
+grip_curve = SubResource("Curve_t8wfw")
 
 [node name="Wheel" type="MeshInstance3D" parent="WheelRL" unique_id=371620453]
 transform = Transform3D(-5.9010375e-08, -1.35, 0, 1.35, -5.9010375e-08, 0, 0, 0, 1.35, 0, -0.5, 0)
@@ -90,9 +123,49 @@ enabled = false
 script = ExtResource("2_ecthn")
 spring_strength = 5000.0
 spring_damping = 120.0
+over_extend = 0.2
 wheel_radius = 0.54
 is_motor = true
+grip_curve = SubResource("Curve_t8wfw")
 
 [node name="Wheel" type="MeshInstance3D" parent="WheelRR" unique_id=1708769586]
 transform = Transform3D(-5.9010375e-08, -1.35, 0, 1.35, -5.9010375e-08, 0, 0, 0, 1.35, 0, -0.5, 0)
 mesh = SubResource("CylinderMesh_ecthn")
+
+[node name="SkidMarks" type="Node3D" parent="." unique_id=999844250]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="SkidMarks" unique_id=151488048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9565525, 0, 0)
+emitting = false
+amount = 150
+lifetime = 1.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_ovgqf")
+draw_pass_1 = SubResource("QuadMesh_vroy1")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="SkidMarks" unique_id=1283680509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9565525, 0, 0)
+emitting = false
+amount = 150
+lifetime = 1.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_ovgqf")
+draw_pass_1 = SubResource("QuadMesh_vroy1")
+
+[node name="GPUParticles3D3" type="GPUParticles3D" parent="SkidMarks" unique_id=1717256992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9565525, 0, 0)
+emitting = false
+amount = 150
+lifetime = 1.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_ovgqf")
+draw_pass_1 = SubResource("QuadMesh_vroy1")
+
+[node name="GPUParticles3D4" type="GPUParticles3D" parent="SkidMarks" unique_id=1841050289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9565525, 0, 0)
+emitting = false
+amount = 150
+lifetime = 1.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_ovgqf")
+draw_pass_1 = SubResource("QuadMesh_vroy1")
