@@ -103,7 +103,7 @@ shape = SubResource("ConcavePolygonShape3D_ykrsh")
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1787099896]
-transform = Transform3D(0.7730879, 0.04158455, -0.6329343, 0, 0.99784863, 0.06555987, 0.63429886, -0.050683543, 0.7714247, 0, 6.8463287, 14.988022)
+transform = Transform3D(0.7730879, 0.39018175, -0.50009316, 0, 0.7884189, 0.61513865, 0.63429886, -0.47555628, 0.6095172, 0, 25.060436, 31.425816)
 
 [node name="raycastVehicle" parent="." unique_id=370530666 instance=ExtResource("4_ykrsh")]
 transform = Transform3D(0.030398961, 0, -0.99953777, 0, 1, 0, 0.99953777, 0, 0.030398961, 0, 0.9895172, 0)
