@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b280u3a74tj6j" path="res://assets/188_norm.JPG" id="2_ppyta"]
 [ext_resource type="Texture2D" uid="uid://cvhwq1xc7frxj" path="res://assets/track1_Textures-16.png" id="4_ppyta"]
 [ext_resource type="PackedScene" uid="uid://cglpasfn2co35" path="res://raycastVehicle/raycast_vehicle.tscn" id="4_ykrsh"]
+[ext_resource type="PackedScene" uid="uid://d3j7p3umyscj7" path="res://raycastVehicle/traffic_barrier.tscn" id="5_ykrsh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_37kl0"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -83,12 +84,12 @@ size = Vector3(150, 1, 150)
 material = SubResource("StandardMaterial3D_8uh7m")
 
 [node name="CSGPolygon3D" type="CSGPolygon3D" parent="." unique_id=1869855465]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 33.41214, 0, 0.19471073)
+transform = Transform3D(2.934105, 0, 0.62532264, 0, 3, 0, -0.62532264, 0, 2.934105, 12.178749, 0, 0.19471073)
 use_collision = true
-polygon = PackedVector2Array(0, 0, 0, 0, 2.208354, 0.91155565, 2.2805567, -0.014302731)
+polygon = PackedVector2Array(0, 0, 0, 0, 3.1340501, 0.9692685, 3.247793, -0.12602298)
 
 [node name="track1" type="Node3D" parent="." unique_id=77440979]
-transform = Transform3D(0.63, 0, 0, 0, 0.63, 0, 0, 0, 0.63, 0, 0, 75.06476)
+transform = Transform3D(0.63, 0, 0, 0, 0.63, 0, 0, 0, 0.63, 0, -1.6623917, -72.71379)
 
 [node name="Cube" type="MeshInstance3D" parent="track1" unique_id=194614412]
 mesh = SubResource("ArrayMesh_71sor")
@@ -103,7 +104,25 @@ shape = SubResource("ConcavePolygonShape3D_ykrsh")
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1787099896]
-transform = Transform3D(0.7730879, 0.39018175, -0.50009316, 0, 0.7884189, 0.61513865, 0.63429886, -0.47555628, 0.6095172, 0, 25.060436, 31.425816)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1172137, 1.0357003, 3.8548002)
 
 [node name="raycastVehicle" parent="." unique_id=370530666 instance=ExtResource("4_ykrsh")]
 transform = Transform3D(0.030398961, 0, -0.99953777, 0, 1, 0, 0.99953777, 0, 0.030398961, 0, 0.9895172, 0)
+
+[node name="Traffic_barrier" parent="." unique_id=1152531751 instance=ExtResource("5_ykrsh")]
+transform = Transform3D(0.45652342, 0, -0.8897114, 0, 1, 0, 0.8897114, 0, 0.45652342, 21.420265, 0, 0.36640882)
+mass = 20.0
+
+[node name="Traffic_barrier2" parent="." unique_id=442901576 instance=ExtResource("5_ykrsh")]
+transform = Transform3D(0.45652342, 0, -0.8897114, 0, 1, 0, 0.8897114, 0, 0.45652342, 10.927057, 0, -14.436892)
+mass = 20.0
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1305266363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2862692, -0.22230077, -1.2981992)
+use_collision = true
+size = Vector3(0.16113281, 0.7227783, 5.7495117)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1868995512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6505022, -0.22230077, -1.2981992)
+use_collision = true
+size = Vector3(0.16113281, 0.7227783, 5.7495117)
